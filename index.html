@@ -196,6 +196,56 @@ section{min-height:100vh;display:flex;flex-direction:column;justify-content:cent
 .closing{font-family:'Great Vibes';font-size:2.2rem;color:var(--rose-d);margin-top:28px}
 .note{font-family:'Cormorant Garamond';font-style:italic;font-size:1.08rem;color:#8a6a66;line-height:1.5;margin-top:4px}
 footer{position:relative;z-index:2;text-align:center;padding:10px 0 50px;font-family:'Cormorant Garamond';font-style:italic;color:#9a6b74}
+
+/* ===== Lista de regalos ===== */
+.gift-intro{font-family:'Cormorant Garamond';font-style:italic;font-size:1.1rem;color:#7a5a56;line-height:1.45;margin:0 4px 16px}
+.gift-group{font-family:'Montserrat';font-size:.66rem;font-weight:600;letter-spacing:.28em;color:#b8873b;text-align:left;margin:18px 2px 8px}
+.gift-group small{display:block;font-weight:400;letter-spacing:.04em;font-size:.74rem;color:#9a7b70;text-transform:none;margin-top:3px}
+.gift{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(184,135,59,.28);border-radius:14px;padding:11px 12px;margin-bottom:8px;text-align:left}
+.gift .gname{flex:1;font-size:.95rem;font-weight:500;color:#5a3a3f;line-height:1.3}
+.gift .gname small{display:block;font-size:.74rem;font-weight:400;color:#a07f6e;margin-top:2px}
+.gift button{flex:none;border:none;border-radius:30px;padding:9px 14px;font:600 .72rem 'Montserrat';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  color:#fff;background:linear-gradient(135deg,#e895a9,#c9607e)}
+.gift.taken{background:#f7f1ee;border-color:transparent}
+.gift.taken .gname{color:#a8928d;text-decoration:line-through}
+.gift .tag{flex:none;font-size:.7rem;font-weight:600;letter-spacing:.06em;color:#a8928d;text-transform:uppercase}
+.gift.mine{border-color:#d9ac5a;background:#fffaf0}
+.gift.mine .gname{text-decoration:none;color:#5a3a3f}
+.gift.mine .tag{color:#b8873b}
+.gift-msg{font-size:.92rem;color:#8a6a66;padding:10px 0}
+.gift-msg button{margin-top:8px;border:1px solid rgba(184,135,59,.6);background:none;color:#8d6a5e;border-radius:30px;padding:8px 16px;font:500 .75rem 'Montserrat';cursor:pointer}
+.demo-note{font-size:.72rem;color:#b07a6a;background:#fff3ec;border-radius:10px;padding:7px 10px;margin-bottom:10px}
+
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ggrid>.gcard:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}
+.gcard{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid rgba(184,135,59,.28);border-radius:18px;padding:12px 8px}
+.gcard .gimg{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff7f3 0%,#fbe6ea 100%);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.gcard .gimg svg{width:54px;height:54px}
+.gcard .gname{font-size:.84rem;font-weight:500;color:#5a3a3f;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.gcard .gsub{font-size:.7rem;color:#a07f6e;margin-top:2px}
+.gcard button{margin-top:auto;width:100%;border:none;border-radius:30px;padding:9px 6px;font:600 .7rem 'Montserrat';letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:#fff;background:linear-gradient(135deg,#e895a9,#c9607e)}
+.gcard .gname{margin-bottom:6px}.gcard .gsub{margin:-2px 0 8px}
+.gcard .tag{margin-top:10px;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a8928d}
+.gcard.taken{background:#f7f1ee;border-color:transparent}
+.gcard.taken .gimg{filter:grayscale(1);opacity:.5}
+.gcard.taken .gname{color:#a8928d;text-decoration:line-through}
+.gcard.mine{border-color:#d9ac5a;background:#fffaf0}
+.gcard.mine .gimg{filter:none;opacity:1}
+.gcard.mine .gname{text-decoration:none;color:#5a3a3f}
+.gcard.mine .tag{color:#b8873b}
+/* ventana para elegir */
+#giftModal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(60,30,35,.45);padding:20px}
+#giftModal.open{display:flex}
+.gm-box{width:min(92vw,380px);background:#fffdf9;border-radius:20px;padding:26px 22px 20px;text-align:center;color:#5a3a3f;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.gm-box h3{font-family:'Cormorant Garamond';font-weight:600;font-size:1.5rem;line-height:1.2;margin-bottom:6px}
+.gm-box p{font-size:.88rem;color:#8a6a66;margin-bottom:14px}
+.gm-box input{width:100%;padding:13px 14px;border:1px solid rgba(184,135,59,.6);border-radius:12px;font:400 1rem 'Montserrat';color:#5a3a3f;background:#fff}
+.gm-box .err{color:#c9607e;font-size:.8rem;min-height:1.2em;margin:6px 0 4px}
+.gm-actions{display:flex;gap:10px;margin-top:8px}
+.gm-actions button{flex:1;border:none;border-radius:30px;padding:13px 10px;font:600 .78rem 'Montserrat';letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.gm-cancel{background:#f3ebe7;color:#8d6a5e}
+.gm-ok{color:#fff;background:linear-gradient(135deg,#e895a9,#c9607e)}
+.gm-ok[disabled]{opacity:.6}
 /* pantallas angostas: que la fecha quepa */
 @media (max-width:380px){
   .dateblock{gap:6px}
@@ -510,11 +560,29 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 0 50px;font-fa
           Agregar al calendario</a>
       </div>
 
+      <div class="divider"><span></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.2A3 3 0 0012 3.8 3 3 0 006.2 7H4a1 1 0 00-1 1v3a1 1 0 001 1h1v8a1 1 0 001 1h12a1 1 0 001-1v-8h1a1 1 0 001-1V8a1 1 0 00-1-1zm-7-1.5a1.5 1.5 0 111.5 1.5H13zm-3.5-0A1.5 1.5 0 0111 7H9.5a1.5 1.5 0 010-3zM11 19H7v-7h4zm0-9H5V9h6zm6 9h-4v-7h4zm2-9h-6V9h6z"/></svg><span></span></div>
+
+      <div id="regalos">
+        <p class="rsvp-t">LISTA DE REGALOS</p>
+        <p class="gift-intro">Si quieres darle un detalle a Sofía, aquí te dejamos algunas ideas 💗</p>
+        <div id="giftList"><p class="gift-msg">Cargando la lista…</p></div>
+        <noscript><p class="gift-msg">Para ver la lista de regalos, abre la invitación en el navegador del celular.</p></noscript>
+      </div>
+
       <p class="closing">¡Te esperamos!</p>
       <p class="note" id="note"></p>
     </div>
   </section>
 </main>
+<div id="giftModal" role="dialog" aria-modal="true">
+  <div class="gm-box">
+    <h3 id="gmTitle"></h3>
+    <p>Escribe tu nombre o el de tu familia para apartarlo</p>
+    <input id="gmName" type="text" maxlength="60" placeholder="Ej: Familia Pérez" autocomplete="name">
+    <div class="err" id="gmErr"></div>
+    <div class="gm-actions"><button class="gm-cancel" id="gmCancel">Cancelar</button><button class="gm-ok" id="gmOk">Apartar</button></div>
+  </div>
+</div>
 <footer>Con amor, para Sofía</footer>
 
 <script>
@@ -533,7 +601,10 @@ const CONFIG = {
   whatsappMama: "573157856602",
   whatsappPapa: "573182133312",
   mensajePapas: "Te esperamos con el corazón lleno",
-  nota: "Tu presencia es el regalo más bonito para nuestra pequeña princesa."
+  nota: "Tu presencia es el regalo más bonito para nuestra pequeña princesa.",
+  // Pega aquí la URL de la aplicación web de Google Apps Script.
+  // Si está vacía, la lista funciona en MODO PRUEBA (no guarda nada).
+  regalosURL: "https://script.google.com/macros/s/AKfycbx74WWaPi0kuXutTkdnRrzBgUb2WpNgadbBRS7GWGA1zyafhvKkPr5R-m9aTiQ7zVc4jA/exec"
 };
 /* ============================== */
 const $=id=>document.getElementById(id);
@@ -681,6 +752,180 @@ function loop(){
     cx.beginPath();cx.arc(q.x,q.y,q.r,0,Math.PI*2);cx.fill();cx.shadowBlur=0;}
   cx.globalAlpha=1; requestAnimationFrame(loop);
 }
+
+/* Ilustraciones de regalos (SVG propias, estilo pastel). Se eligen por palabras del nombre. */
+const L='stroke="#7a5560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const ICONOS={
+ coche:`<svg viewBox="0 0 64 64"><path d="M14 30 Q14 14 32 14 L32 30 Z" fill="#f6a3b6" ${L}/><path d="M12 30 H50 Q50 42 38 44 H24 Q12 42 12 30Z" fill="#fbd3dc" ${L}/><path d="M50 30 L56 20" fill="none" ${L}/><circle cx="22" cy="51" r="5" fill="#bdb7cf" ${L}/><circle cx="42" cy="51" r="5" fill="#bdb7cf" ${L}/><path d="M22 44 L22 46 M42 44 L42 46" ${L}/></svg>`,
+ silla:`<svg viewBox="0 0 64 64"><path d="M18 12 Q16 34 20 46 Q22 52 30 52 H46 Q52 52 50 46 L46 36 H30 Q28 24 30 12 Z" fill="#bdb7cf" ${L}/><path d="M24 16 Q22 32 26 44 H42" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 30 Q32 20 54 36" fill="none" ${L}/><path d="M14 56 H52" ${L}/></svg>`,
+ panalera:`<svg viewBox="0 0 64 64"><path d="M22 22 Q22 10 32 10 Q42 10 42 22" fill="none" ${L}/><rect x="12" y="22" width="40" height="32" rx="8" fill="#f6a3b6" ${L}/><rect x="22" y="32" width="20" height="12" rx="4" fill="#fbd3dc" ${L}/><circle cx="32" cy="38" r="2" fill="#d9ac5a"/></svg>`,
+ cuna:`<svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="26" rx="3" fill="#fdf0e0" ${L}/><path d="M18 22 V48 M26 22 V48 M34 22 V48 M42 22 V48" ${L}/><path d="M10 48 V56 M54 48 V56" ${L}/><path d="M14 44 H50" stroke="#f6a3b6" stroke-width="4" stroke-linecap="round"/><path d="M20 22 Q32 6 44 22" fill="#fbd3dc" ${L}/></svg>`,
+ monitor:`<svg viewBox="0 0 64 64"><rect x="18" y="16" width="28" height="38" rx="7" fill="#bdb7cf" ${L}/><rect x="23" y="22" width="18" height="14" rx="3" fill="#fdf0e0" ${L}/><circle cx="32" cy="45" r="3.5" fill="#f6a3b6" ${L}/><path d="M28 16 L24 8" ${L}/><path d="M48 22 Q52 26 48 30 M52 18 Q58 26 52 34" fill="none" ${L}/></svg>`,
+ gimnasio:`<svg viewBox="0 0 64 64"><path d="M10 52 Q32 2 54 52" fill="none" stroke="#bdb7cf" stroke-width="6" stroke-linecap="round"/><path d="M10 52 Q32 2 54 52" fill="none" ${L}/><path d="M24 22 V30 M40 22 V30 M32 15 V24" ${L}/><circle cx="24" cy="33" r="4" fill="#f6a3b6" ${L}/><path d="M37 30 l3 6 l3 -6 Z" fill="#d9ac5a" ${L}/><circle cx="32" cy="27" r="3.5" fill="#b9d8c6" ${L}/><ellipse cx="32" cy="54" rx="26" ry="4" fill="#fbd3dc" ${L}/></svg>`,
+ banera:`<svg viewBox="0 0 64 64"><circle cx="22" cy="16" r="4" fill="#fff" ${L}/><circle cx="31" cy="12" r="3" fill="#fff" ${L}/><circle cx="38" cy="19" r="2.5" fill="#fff" ${L}/><path d="M8 28 H56 Q54 50 38 50 H26 Q10 50 8 28Z" fill="#bfe0ea" ${L}/><path d="M8 28 H56" ${L}/><path d="M20 50 L18 56 M44 50 L46 56" ${L}/></svg>`,
+ extractor:`<svg viewBox="0 0 64 64"><path d="M14 18 Q14 10 24 10 Q34 10 34 18 L30 26 H18 Z" fill="#fbd3dc" ${L}/><rect x="18" y="26" width="12" height="28" rx="4" fill="#fdf0e0" ${L}/><path d="M18 36 H30 M18 44 H30" ${L}/><rect x="38" y="30" width="16" height="22" rx="5" fill="#bdb7cf" ${L}/><circle cx="46" cy="41" r="4" fill="#f6a3b6" ${L}/><path d="M30 22 Q38 22 40 30" fill="none" ${L}/></svg>`,
+ esterilizador:`<svg viewBox="0 0 64 64"><path d="M22 14 Q22 8 32 8 Q42 8 42 14" fill="#fff" ${L}/><path d="M14 20 Q32 12 50 20 V48 Q50 56 42 56 H22 Q14 56 14 48 Z" fill="#b9d8c6" ${L}/><path d="M28 30 V24 Q28 20 32 20 Q36 20 36 24 V30" fill="#fdf0e0" ${L}/><rect x="26" y="30" width="12" height="18" rx="3" fill="#fff" ${L}/><path d="M26 38 H38" ${L}/></svg>`,
+ cojin:`<svg viewBox="0 0 64 64"><path d="M32 14 C10 14 6 34 10 44 C14 54 26 52 26 42 C26 34 28 30 32 30 C36 30 38 34 38 42 C38 52 50 54 54 44 C58 34 54 14 32 14 Z" fill="#f6a3b6" ${L}/><circle cx="20" cy="26" r="1.6" fill="#fff"/><circle cx="44" cy="26" r="1.6" fill="#fff"/><circle cx="32" cy="21" r="1.6" fill="#fff"/><circle cx="14" cy="38" r="1.6" fill="#fff"/><circle cx="50" cy="38" r="1.6" fill="#fff"/></svg>`,
+ termometro:`<svg viewBox="0 0 64 64"><rect x="26" y="8" width="12" height="36" rx="6" fill="#fdf0e0" ${L}/><circle cx="32" cy="48" r="9" fill="#f6a3b6" ${L}/><path d="M32 18 V44" stroke="#e47f98" stroke-width="4" stroke-linecap="round"/><path d="M38 16 H42 M38 24 H42 M38 32 H42" ${L}/></svg>`,
+ panales:`<svg viewBox="0 0 64 64"><path d="M10 18 H54 L52 28 Q46 48 32 50 Q18 48 12 28 Z" fill="#fff" ${L}/><path d="M10 18 H54 V24 H10 Z" fill="#bdb7cf" ${L}/><path d="M22 34 Q32 40 42 34" fill="none" stroke="#f6a3b6" stroke-width="2.5" stroke-linecap="round"/><circle cx="27" cy="29" r="1.6" fill="#d9ac5a"/><circle cx="37" cy="29" r="1.6" fill="#d9ac5a"/></svg>`,
+ panitos:`<svg viewBox="0 0 64 64"><rect x="8" y="22" width="48" height="30" rx="9" fill="#b9d8c6" ${L}/><ellipse cx="32" cy="27" rx="12" ry="4" fill="#fff" ${L}/><path d="M26 22 Q30 10 38 14 Q34 18 34 24" fill="#fff" ${L}/><path d="M20 40 Q32 46 44 40" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ ropa:`<svg viewBox="0 0 64 64"><path d="M22 10 Q32 18 42 10 L54 18 L48 28 L44 26 V46 Q44 52 38 54 H34 L32 50 L30 54 H26 Q20 52 20 46 V26 L16 28 L10 18 Z" fill="#fbd3dc" ${L}/><path d="M26 10 Q32 15 38 10" fill="none" ${L}/><circle cx="32" cy="30" r="5" fill="#f6a3b6"/><path d="M29 30 l3 3 l3 -3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+ aseo:`<svg viewBox="0 0 64 64"><path d="M14 22 H28 V52 Q28 56 24 56 H18 Q14 56 14 52 Z" fill="#f6a3b6" ${L}/><path d="M17 22 V16 H25 V22 M21 16 V10 H28" fill="none" ${L}/><path d="M34 30 Q34 26 38 26 H46 Q50 26 50 30 V52 Q50 56 46 56 H38 Q34 56 34 52 Z" fill="#bdb7cf" ${L}/><rect x="38" y="20" width="8" height="6" rx="2" fill="#fdf0e0" ${L}/><circle cx="21" cy="40" r="3" fill="#fff"/><path d="M38 40 H46" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+ mantas:`<svg viewBox="0 0 64 64"><path d="M10 26 Q10 16 20 16 H48 Q54 16 54 24 V44 Q54 50 48 50 H16 Q10 50 10 44 Z" fill="#f5d9a0" ${L}/><path d="M10 34 H54 M10 42 H54" stroke="#fff" stroke-width="3"/><path d="M20 16 V50 M32 16 V50 M44 16 V50" stroke="#f6a3b6" stroke-width="2" opacity=".7"/><path d="M48 50 Q58 50 54 40" fill="#fbd3dc" ${L}/></svg>`,
+ regalo:`<svg viewBox="0 0 64 64"><rect x="12" y="26" width="40" height="28" rx="4" fill="#fbd3dc" ${L}/><rect x="9" y="18" width="46" height="10" rx="3" fill="#f6a3b6" ${L}/><path d="M32 18 V54" stroke="#d9ac5a" stroke-width="4"/><path d="M32 18 Q22 6 18 14 Q20 20 32 18 Q42 6 46 14 Q44 20 32 18" fill="#f5d9a0" ${L}/></svg>`
+};
+function iconoPara(nombre){
+  const n=nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const reglas=[["coche","coche"],["silla","silla"],["panalera","panalera"],["bolso","panalera"],["cuna","cuna"],["corral","cuna"],
+    ["monitor","monitor"],["gimnasio","gimnasio"],["banera","banera"],["extractor","extractor"],["esteriliz","esterilizador"],
+    ["cojin","cojin"],["lactancia","cojin"],["termometro","termometro"],["panitos","panitos"],["humedos","panitos"],
+    ["panal","panales"],["ropa","ropa"],["body","ropa"],["aseo","aseo"],["shampoo","aseo"],["manta","mantas"],["cobij","mantas"]];
+  for(const [k,v] of reglas) if(n.includes(k)) return ICONOS[v];
+  return ICONOS.regalo;
+}
+Object.assign(ICONOS,{
+ cambiador:`<svg viewBox="0 0 64 64"><rect x="8" y="22" width="48" height="26" rx="6" fill="#b9d8c6" ${L}/><path d="M8 35 H56" stroke="#fff" stroke-width="2"/><path d="M20 22 Q32 14 44 22" fill="none" ${L}/><circle cx="18" cy="29" r="1.6" fill="#fff"/><circle cx="32" cy="29" r="1.6" fill="#fff"/><circle cx="46" cy="29" r="1.6" fill="#fff"/><circle cx="25" cy="42" r="1.6" fill="#fff"/><circle cx="39" cy="42" r="1.6" fill="#fff"/></svg>`,
+ bucal:`<svg viewBox="0 0 64 64"><rect x="28" y="22" width="8" height="34" rx="4" fill="#f6a3b6" ${L}/><path d="M26 8 H38 V22 H26 Z" fill="#fff" ${L}/><path d="M29 8 V14 M32 8 V14 M35 8 V14" stroke="#bdb7cf" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="20" r="6" fill="#fff" ${L}/><path d="M45 20 q3 3 6 0" fill="none" stroke="#f6a3b6" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+ pijama:`<svg viewBox="0 0 64 64"><path d="M22 8 Q32 14 42 8 L52 16 L46 24 L42 22 V56 H34 V40 H30 V56 H22 V22 L18 24 L12 16 Z" fill="#bdb7cf" ${L}/><circle cx="28" cy="28" r="1.8" fill="#fff"/><circle cx="37" cy="33" r="1.8" fill="#fff"/><path d="M30 18 l2 -3 l2 3" fill="#f5d9a0"/><circle cx="32" cy="22" r="2" fill="#f5d9a0"/></svg>`,
+ gorro:`<svg viewBox="0 0 64 64"><path d="M8 34 Q8 14 24 14 Q40 14 40 34 Z" fill="#f6a3b6" ${L}/><rect x="6" y="32" width="36" height="7" rx="3" fill="#fbd3dc" ${L}/><circle cx="24" cy="12" r="4" fill="#fff" ${L}/><path d="M46 26 H56 V44 Q56 54 48 54 H42 Q38 54 38 50 Q38 46 44 46 H46 Z" fill="#b9d8c6" ${L}/><path d="M46 31 H56" stroke="#fff" stroke-width="2"/></svg>`,
+ babero:`<svg viewBox="0 0 64 64"><path d="M22 12 Q32 26 42 12 Q54 16 52 34 Q50 54 32 56 Q14 54 12 34 Q10 16 22 12 Z" fill="#fbd3dc" ${L}/><path d="M24 14 Q32 24 40 14" fill="none" ${L}/><path d="M26 40 q6 4 12 0" fill="none" stroke="#f6a3b6" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="34" r="3" fill="#f5d9a0"/></svg>`,
+ ropa_general:`<svg viewBox="0 0 64 64"><path d="M16 14 L26 10 Q32 16 38 10 L48 14 L54 26 L46 30 V54 H18 V30 L10 26 Z" fill="#f5d9a0" ${L}/><path d="M26 10 Q32 18 38 10" fill="none" ${L}/><path d="M24 38 l4 4 l4 -4 l4 4 l4 -4" fill="none" stroke="#f6a3b6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ cobija:`<svg viewBox="0 0 64 64"><path d="M10 18 H54 V46 Q54 52 48 52 H16 Q10 52 10 46 Z" fill="#bdb7cf" ${L}/><path d="M10 18 Q32 30 54 18" fill="#d8d3e6" ${L}/><path d="M18 36 l3 3 l-3 3 l-3 -3 Z M32 40 l3 3 l-3 3 l-3 -3 Z M46 36 l3 3 l-3 3 l-3 -3 Z" fill="#fff"/></svg>`,
+ buzo:`<svg viewBox="0 0 64 64"><path d="M24 10 Q32 4 40 10 L52 16 L56 40 L48 42 L46 30 V54 H18 V30 L16 42 L8 40 L12 16 Z" fill="#b9d8c6" ${L}/><path d="M24 10 Q32 22 40 10" fill="#d8ece1" ${L}/><path d="M24 44 H40 V54 H24 Z" fill="#a7cdb8" ${L}/></svg>`,
+ biberon:`<svg viewBox="0 0 64 64"><path d="M28 14 Q28 6 32 6 Q36 6 36 14" fill="#f5d9a0" ${L}/><rect x="24" y="14" width="16" height="6" rx="2" fill="#f6a3b6" ${L}/><path d="M22 20 H42 V50 Q42 56 36 56 H28 Q22 56 22 50 Z" fill="#fff" ${L}/><path d="M22 36 H42 V50 Q42 56 36 56 H28 Q22 56 22 50 Z" fill="#fdf0e0"/><path d="M36 26 H40 M36 32 H40 M36 38 H40" ${L}/></svg>`,
+ rascaencias:`<svg viewBox="0 0 64 64"><path d="M32 12 C14 12 12 32 22 36 C14 44 18 56 32 52 C46 56 50 44 42 36 C52 32 50 12 32 12 Z" fill="#b9d8c6" ${L}/><circle cx="32" cy="34" r="6" fill="#fff" ${L}/><circle cx="26" cy="22" r="1.6" fill="#fff"/><circle cx="38" cy="22" r="1.6" fill="#fff"/><circle cx="32" cy="46" r="1.6" fill="#fff"/></svg>`,
+ cepillo_biberon:`<svg viewBox="0 0 64 64"><path d="M16 48 L40 24" stroke="#f6a3b6" stroke-width="5" stroke-linecap="round"/><path d="M16 48 L40 24" ${L}/><path d="M38 14 L50 26 M36 18 L46 28 M42 12 L52 22 M40 20 L48 28 M44 16 L50 22" stroke="#bdb7cf" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="50" r="4" fill="#f5d9a0" ${L}/></svg>`,
+ tapete:`<svg viewBox="0 0 64 64"><path d="M6 44 L20 30 H58 L44 44 Z" fill="#fbd3dc" ${L}/><path d="M13 37 H51 M32 30 L25 44" stroke="#fff" stroke-width="2"/><circle cx="18" cy="40" r="2" fill="#d9ac5a"/><circle cx="44" cy="34" r="2" fill="#b9d8c6"/><path d="M14 30 Q32 6 50 30" fill="none" stroke="#bdb7cf" stroke-width="3"/><circle cx="32" cy="20" r="3.5" fill="#f6a3b6" ${L}/></svg>`,
+ libro:`<svg viewBox="0 0 64 64"><path d="M8 16 Q20 12 32 18 V52 Q20 46 8 50 Z" fill="#fbd3dc" ${L}/><path d="M56 16 Q44 12 32 18 V52 Q44 46 56 50 Z" fill="#bdb7cf" ${L}/><path d="M14 26 Q20 24 26 27 M14 33 Q20 31 26 34 M38 27 Q44 24 50 26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M42 36 l2 4 l4 1 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 l4 -1 Z" fill="#f5d9a0"/></svg>`,
+ juegos:`<svg viewBox="0 0 64 64"><rect x="8" y="34" width="18" height="18" rx="3" fill="#f6a3b6" ${L}/><rect x="28" y="34" width="18" height="18" rx="3" fill="#b9d8c6" ${L}/><rect x="18" y="14" width="18" height="18" rx="3" fill="#f5d9a0" ${L}/><path d="M13 43 h8 M17 39 v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="37" cy="43" r="4" fill="#fff"/><path d="M27 18 l4 8 h-8 Z" fill="#fff"/><circle cx="52" cy="46" r="6" fill="#bdb7cf" ${L}/></svg>`,
+ lampara:`<svg viewBox="0 0 64 64"><circle cx="32" cy="30" r="20" fill="#fff6d6" opacity=".9"/><path d="M24 14 A14 14 0 1 0 42 34 A11 11 0 1 1 24 14 Z" fill="#f5d9a0" ${L}/><rect x="22" y="48" width="20" height="8" rx="3" fill="#bdb7cf" ${L}/><circle cx="46" cy="16" r="1.6" fill="#d9ac5a"/><circle cx="50" cy="26" r="1.2" fill="#d9ac5a"/></svg>`,
+ bolsas:`<svg viewBox="0 0 64 64"><path d="M16 12 H40 V50 Q40 56 34 56 H22 Q16 56 16 50 Z" fill="#fff" ${L}/><path d="M16 18 H40" stroke="#f6a3b6" stroke-width="3"/><path d="M16 34 H40 V50 Q40 56 34 56 H22 Q16 56 16 50 Z" fill="#fdf0e0"/><path d="M34 24 H38 M34 30 H38" ${L}/><path d="M44 18 H54 V46 Q54 50 50 50 H48 Q44 50 44 46 Z" fill="#fbd3dc" ${L}/><path d="M44 22 H54" stroke="#f6a3b6" stroke-width="2"/></svg>`,
+ fular:`<svg viewBox="0 0 64 64"><path d="M18 8 Q34 30 30 56 L40 56 Q46 30 30 8 Z" fill="#f6a3b6" ${L}/><path d="M46 8 Q30 30 34 56 L24 56 Q18 30 34 8 Z" fill="#fbd3dc" ${L} opacity=".95"/><circle cx="32" cy="32" r="6" fill="#f5d9a0" ${L}/></svg>`,
+ colchon:`<svg viewBox="0 0 64 64"><path d="M8 40 L14 26 H56 L50 40 Z" fill="#fdf0e0" ${L}/><path d="M8 40 H50 V48 H8 Z" fill="#bdb7cf" ${L}/><path d="M50 40 L56 26 V34 L50 48" fill="#d8d3e6" ${L}/><circle cx="22" cy="33" r="1.5" fill="#bdb7cf"/><circle cx="32" cy="33" r="1.5" fill="#bdb7cf"/><circle cx="42" cy="33" r="1.5" fill="#bdb7cf"/></svg>`,
+ jabon:`<svg viewBox="0 0 64 64"><rect x="10" y="30" width="40" height="22" rx="10" fill="#fbd3dc" ${L}/><path d="M18 38 Q30 34 42 38" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="20" r="6" fill="#fff" ${L}/><circle cx="52" cy="14" r="4" fill="#fff" ${L}/><circle cx="28" cy="18" r="3" fill="#fff" ${L}/></svg>`,
+ toalla:`<svg viewBox="0 0 64 64"><path d="M20 8 Q32 2 44 8 L50 20 Q32 14 14 20 Z" fill="#f6a3b6" ${L}/><circle cx="20" cy="10" r="4" fill="#f6a3b6" ${L}/><circle cx="44" cy="10" r="4" fill="#f6a3b6" ${L}/><path d="M14 20 Q32 14 50 20 L54 54 H10 Z" fill="#fbd3dc" ${L}/><path d="M12 46 H52" stroke="#fff" stroke-width="3"/></svg>`,
+ crema:`<svg viewBox="0 0 64 64"><path d="M14 22 H44 L40 54 Q40 56 38 56 H20 Q18 56 18 54 Z" fill="#fdf0e0" ${L} transform="rotate(-15 30 38)"/><rect x="40" y="10" width="10" height="10" rx="2" fill="#f6a3b6" ${L} transform="rotate(-15 30 38)"/><path d="M22 34 H36" stroke="#f6a3b6" stroke-width="3" stroke-linecap="round" transform="rotate(-15 30 38)"/><path d="M48 44 q6 -2 6 4 q-1 6 -8 4" fill="#fff" ${L}/></svg>`,
+ peine:`<svg viewBox="0 0 64 64"><rect x="10" y="24" width="30" height="16" rx="8" fill="#f5d9a0" ${L}/><path d="M40 32 H56" stroke="#f5d9a0" stroke-width="6" stroke-linecap="round"/><path d="M40 32 H56" ${L}/><path d="M14 40 V48 M19 40 V48 M24 40 V48 M29 40 V48 M34 40 V48" stroke="#bdb7cf" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ copitos:`<svg viewBox="0 0 64 64"><path d="M14 22 H50 V50 Q50 56 44 56 H20 Q14 56 14 50 Z" fill="#bfe0ea" ${L}/><path d="M22 22 V10 M32 22 V8 M42 22 V10" stroke="#fff" stroke-width="2.4"/><ellipse cx="22" cy="9" rx="3" ry="4" fill="#fff" ${L}/><ellipse cx="32" cy="7" rx="3" ry="4" fill="#fff" ${L}/><ellipse cx="42" cy="9" rx="3" ry="4" fill="#fff" ${L}/><path d="M20 36 H44" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ alcohol:`<svg viewBox="0 0 64 64"><rect x="26" y="8" width="12" height="8" rx="2" fill="#bdb7cf" ${L}/><path d="M24 16 H40 L44 24 V52 Q44 56 40 56 H24 Q20 56 20 52 V24 Z" fill="#e8f3f8" ${L}/><rect x="22" y="30" width="20" height="14" rx="2" fill="#fff" ${L}/><path d="M32 33 V41 M28 37 H36" stroke="#e47f98" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ cortaunas:`<svg viewBox="0 0 64 64"><path d="M10 30 H44 Q54 30 54 36 Q54 42 44 40 L18 36 Z" fill="#bdb7cf" ${L}/><path d="M12 34 L44 26 Q52 24 52 20" fill="none" ${L}/><circle cx="46" cy="36" r="3" fill="#fff" ${L}/><path d="M10 30 L14 34" ${L}/><path d="M22 44 q4 6 10 0" fill="#fbd3dc" ${L}/></svg>`,
+ aspirador:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="14" ry="14" fill="#bfe0ea" ${L}/><path d="M26 28 Q28 10 32 8 Q36 10 38 28" fill="#e8f3f8" ${L}/><circle cx="32" cy="42" r="4" fill="#fff"/><path d="M26 50 Q32 54 38 50" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+ colonia:`<svg viewBox="0 0 64 64"><rect x="26" y="8" width="12" height="10" rx="3" fill="#d9ac5a" ${L}/><path d="M28 18 H36 V22 Q48 26 48 40 Q48 56 32 56 Q16 56 16 40 Q16 26 28 22 Z" fill="#fbd3dc" ${L}/><path d="M24 36 Q32 30 40 36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M30 44 l2 -3 l2 3 l-2 3 Z" fill="#f6a3b6"/></svg>`,
+ talco:`<svg viewBox="0 0 64 64"><path d="M26 8 H38 L40 16 H24 Z" fill="#f6a3b6" ${L}/><circle cx="29" cy="12" r=".9" fill="#fff"/><circle cx="35" cy="12" r=".9" fill="#fff"/><path d="M22 16 H42 Q46 30 44 52 Q44 56 40 56 H24 Q20 56 20 52 Q18 30 22 16 Z" fill="#fff" ${L}/><circle cx="32" cy="36" r="6" fill="#fbd3dc"/><circle cx="50" cy="12" r="1.5" fill="#f5d9a0"/><circle cx="54" cy="18" r="1.2" fill="#f5d9a0"/><circle cx="48" cy="20" r="1" fill="#f5d9a0"/></svg>`,
+ carrusel:`<svg viewBox="0 0 64 64"><path d="M32 6 V16" ${L}/><path d="M14 18 Q32 8 50 18 Z" fill="#f6a3b6" ${L}/><path d="M18 18 V30 M32 18 V36 M46 18 V30" ${L}/><path d="M18 30 l-4 6 h8 Z" fill="#f5d9a0" ${L}/><circle cx="32" cy="40" r="5" fill="#b9d8c6" ${L}/><path d="M42 30 h8 l-4 8 Z" fill="#bdb7cf" ${L}/><path d="M50 46 q4 -2 4 4 M48 50 v-8" fill="none" ${L}/></svg>`,
+ vestido:`<svg viewBox="0 0 64 64"><path d="M26 8 V16 Q32 20 38 16 V8" fill="none" ${L}/><path d="M24 16 Q32 22 40 16 L42 26 L54 52 Q32 58 10 52 L22 26 Z" fill="#f6a3b6" ${L}/><path d="M22 26 H42" stroke="#fff" stroke-width="2.5"/><path d="M28 26 l4 -3 l4 3 l-4 3 Z" fill="#f5d9a0"/><path d="M16 46 Q32 50 48 46" fill="none" stroke="#fbd3dc" stroke-width="2"/></svg>`,
+ jeans:`<svg viewBox="0 0 64 64"><path d="M16 10 H48 L50 56 H36 L32 26 L28 56 H14 Z" fill="#8fb6d9" ${L}/><path d="M16 16 H48" ${L}/><path d="M22 18 q2 6 8 6 M42 18 q-2 6 -8 6" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="32" cy="13" r="1.6" fill="#d9ac5a"/></svg>`,
+ zapatos:`<svg viewBox="0 0 64 64"><path d="M6 44 Q6 30 14 28 L24 28 Q26 36 34 38 L38 40 Q40 50 34 50 H10 Q6 50 6 44 Z" fill="#f6a3b6" ${L}/><path d="M30 34 Q30 22 38 20 L48 20 Q50 28 56 30 L58 34 Q60 42 54 42 H40" fill="#fbd3dc" ${L}/><path d="M16 32 l4 4 M42 24 l4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+ medias:`<svg viewBox="0 0 64 64"><path d="M18 8 H30 V36 Q30 50 18 52 Q8 52 8 44 Q8 38 18 36 Z" fill="#fbd3dc" ${L}/><path d="M18 14 H30" stroke="#fff" stroke-width="3"/><path d="M36 12 H48 V40 Q48 54 36 56 Q26 56 26 48 Q26 42 36 40 Z" fill="#bdb7cf" ${L}/><path d="M36 18 H48" stroke="#fff" stroke-width="3"/></svg>`
+});
+ICONOS.botiquin=`<svg viewBox="0 0 64 64"><path d="M24 18 V12 Q24 9 27 9 H37 Q40 9 40 12 V18" fill="none" ${L}/><rect x="8" y="18" width="48" height="36" rx="8" fill="#fbd3dc" ${L}/><rect x="26" y="26" width="12" height="20" rx="2" fill="#fff"/><rect x="22" y="30" width="20" height="12" rx="2" fill="#fff"/><path d="M32 29 V43 M25 36 H39" stroke="#e47f98" stroke-width="3" stroke-linecap="round"/></svg>`;
+ICONOS.sobre=`<svg viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="32" rx="4" fill="#fbd3dc" ${L}/><path d="M8 22 L32 38 L56 22" fill="#f6a3b6" ${L}/><circle cx="32" cy="36" r="6" fill="#d9ac5a" ${L}/><path d="M30 36 l2 2 l2 -2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M46 8 l2 4 l4 1 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 l4 -1 Z" fill="#f5d9a0"/></svg>`;
+function iconoPara(nombre){
+  const n=nombre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const reglas=[["sobres","sobre"],["kit de cuidado","botiquin"],["cambiador","cambiador"],["bucal","bucal"],["panitos","panitos"],["humedos","panitos"],["panalera","panalera"],["antipanalitis","crema"],
+    ["panal","panales"],["mameluco","ropa"],["pijama","pijama"],["gorro","gorro"],["babero","babero"],["cobija","cobija"],["manta","mantas"],["buzo","buzo"],
+    ["extractor","extractor"],["peine","peine"],["cepillo","cepillo_biberon"],["biberon","biberon"],["rasca","rascaencias"],["tapete","tapete"],["libro","libro"],["juego","juegos"],
+    ["lampara","lampara"],["bolsas","bolsas"],["leche","bolsas"],["fular","fular"],["colchon","colchon"],["banera","banera"],["shampoo","aseo"],["jabon","jabon"],
+    ["toalla","toalla"],["crema","crema"],["copito","copitos"],["alcohol","alcohol"],["termometro","termometro"],["corta","cortaunas"],
+    ["aspirador","aspirador"],["colonia","colonia"],["aceite","aseo"],["talco","talco"],["camara","monitor"],["monitor","monitor"],["carrusel","carrusel"],["movil","carrusel"],
+    ["vestido","vestido"],["jean","jeans"],["media","medias"],["zapato","zapatos"],["ropa","ropa_general"],["coche","coche"],["silla","silla"],["cuna","cuna"],["moises","cuna"]];
+  for(const [k,v] of reglas) if(n.includes(k)) return ICONOS[v];
+  return ICONOS.regalo;
+}
+
+/* ===== Lista de regalos ===== */
+const DEMO=[
+ ["Moisés / cuna de viaje 6 en 1", "", 0, null, 1],
+ ["Coche 3 en 1 con silla para carro", "", 0, null, 1],
+ ["Kit de cuidado (termómetro, cortaúñas, peine, aspirador nasal, copitos, alcohol, rascaencías e higiene bucal)", "", 0, null, 0],
+ ["Extractor de leche eléctrico", "", 0, null, 0],
+ ["Tapete didáctico", "", 0, null, 0],
+ ["Móvil musical para cuna", "", 0, null, 0],
+ ["Bañera", "", 0, null, 0],
+ ["Pañalera", "", 0, null, 0],
+ ["Fular", "", 0, null, 0],
+ ["Cambiador portátil", "", 0, null, 0],
+ ["Ropa 0 a 3 meses", "", 1, 5, 0],
+ ["Ropa 3 a 6 meses", "", 1, null, 0],
+ ["Ropa 6 a 9 meses", "", 1, null, 0],
+ ["Baberos absorbentes", "", 1, 7, 0],
+ ["Kit de baño (shampoo, jabón neutro y aceite)", "", 1, 3, 0],
+ ["Cremas (antipañalitis e hidratante)", "", 1, 7, 0],
+ ["Colonia Arrurrú rosada", "", 1, 3, 0],
+ ["Toalla para bebé", "", 1, 3, 0],
+ ["Biberones antirreflujo", "", 1, 3, 0],
+ ["Cepillos para lavar biberones", "", 1, 2, 0],
+ ["Bolsas recolectoras de leche", "", 1, 4, 0],
+ ["Juegos de estimulación", "", 1, 4, 0],
+ ["Cobija para bebé", "", 1, 3, 0],
+ ["Pañales etapa 1", "", 1, 8, 0],
+ ["Pañales etapa 2", "", 1, null, 0],
+ ["Pañales etapa 3", "", 1, null, 0],
+ ["Pañitos húmedos", "", 1, null, 0],
+ ["Lluvia de sobres", "", 1, null, 0]
+].map((r,i)=>({id:i+2,nombre:r[0],categoria:r[1],repetible:!!r[2],maximo:r[3],elegidos:r[4]||0}));
+const MODO_PRUEBA=!CONFIG.regalosURL;
+let regalos=[], elegido=null;
+const CLAVE="regalosMiosV2";
+const mios=MODO_PRUEBA?[]:(()=>{try{return JSON.parse(localStorage.getItem(CLAVE)||"[]")}catch(e){return []}})();
+const guardarMios=()=>{ if(MODO_PRUEBA) return; try{localStorage.setItem(CLAVE,JSON.stringify(mios))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lleno=g=>g.repetible?(g.maximo!=null&&g.elegidos>=g.maximo):g.elegidos>=1;
+
+function pintarRegalos(){
+  const box=$("giftList");
+  if(!regalos.length){box.innerHTML='<p class="gift-msg">Pronto publicaremos la lista 💗</p>';return;}
+  const fila=g=>{
+    const mio=mios.includes(g.nombre), tomado=lleno(g);
+    const accion = mio ? '<span class="tag">Elegido por ti 💗</span>'
+                 : tomado ? '<span class="tag">Ya elegido</span>'
+                 : `<button data-id="${g.id}">Elegir</button>`;
+    return `<div class="gcard${tomado&&!mio?" taken":""}${mio?" mine":""}"><div class="gimg">${iconoPara(g.nombre)}</div><div class="gname">${esc(g.nombre)}</div>${accion}</div>`;
+  };
+  const unicos=regalos.filter(g=>!g.repetible), rep=regalos.filter(g=>g.repetible);
+  box.innerHTML='<div class="ggrid">'+unicos.concat(rep).map(fila).join("")+'</div>';
+  box.querySelectorAll("button[data-id]").forEach(b=>b.onclick=()=>abrirModal(+b.dataset.id));
+}
+
+async function cargarRegalos(){
+  if(MODO_PRUEBA){regalos=DEMO;pintarRegalos();return;}
+  try{
+    const r=await fetch(CONFIG.regalosURL,{cache:"no-store"}); const d=await r.json();
+    if(!d.ok) throw 0; regalos=d.lista; pintarRegalos();
+  }catch(e){
+    $("giftList").innerHTML='<p class="gift-msg">No pudimos cargar la lista.<br><button id="giftRetry">Intentar de nuevo</button></p>';
+    $("giftRetry").onclick=()=>{$("giftList").innerHTML='<p class="gift-msg">Cargando la lista…</p>';cargarRegalos();};
+  }
+}
+
+function abrirModal(id){
+  elegido=regalos.find(g=>g.id===id); if(!elegido) return;
+  $("gmTitle").textContent=elegido.nombre; $("gmErr").textContent="";
+  try{$("gmName").value=localStorage.getItem("regalosNombre")||""}catch(e){}
+  $("giftModal").classList.add("open"); setTimeout(()=>$("gmName").focus(),50);
+}
+function cerrarModal(){ $("giftModal").classList.remove("open"); $("gmOk").disabled=false; $("gmOk").textContent="Apartar"; }
+$("gmCancel").onclick=cerrarModal;
+$("giftModal").addEventListener("click",e=>{ if(e.target.id==="giftModal") cerrarModal(); });
+$("gmOk").onclick=async()=>{
+  const nombre=$("gmName").value.trim();
+  if(nombre.length<2){$("gmErr").textContent="Escribe tu nombre para apartarlo";return;}
+  $("gmOk").disabled=true; $("gmOk").textContent="Guardando…";
+  try{localStorage.setItem("regalosNombre",nombre)}catch(e){}
+  try{
+    if(MODO_PRUEBA){ elegido.elegidos++; }
+    else{
+      const r=await fetch(CONFIG.regalosURL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:elegido.id,nombre})});
+      const d=await r.json();
+      if(d.lista) regalos=d.lista;
+      if(!d.ok){ $("gmErr").textContent=d.msg||"No se pudo apartar"; $("gmOk").disabled=false; $("gmOk").textContent="Apartar"; pintarRegalos(); return; }
+    }
+    if(!mios.includes(elegido.nombre)){mios.push(elegido.nombre);guardarMios();}
+    cerrarModal(); pintarRegalos();
+    const r=document.querySelector(`.gift.mine`); if(r){const b=r.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,50);}
+  }catch(e){ $("gmErr").textContent="No hay conexión. Intenta de nuevo."; $("gmOk").disabled=false; $("gmOk").textContent="Apartar"; }
+};
+cargarRegalos();
 loop(); render();
 </script>
 </body>
