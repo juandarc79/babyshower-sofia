@@ -866,7 +866,7 @@ const DEMO=[
 ].map((r,i)=>({id:i+2,nombre:r[0],categoria:r[1],repetible:!!r[2],maximo:r[3],elegidos:r[4]||0}));
 const MODO_PRUEBA=!CONFIG.regalosURL;
 let regalos=[], elegido=null;
-const CLAVE="regalosMiosV2";
+const CLAVE="regalosMiosV3";
 const mios=MODO_PRUEBA?[]:(()=>{try{return JSON.parse(localStorage.getItem(CLAVE)||"[]")}catch(e){return []}})();
 const guardarMios=()=>{ if(MODO_PRUEBA) return; try{localStorage.setItem(CLAVE,JSON.stringify(mios))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -874,9 +874,11 @@ const lleno=g=>g.repetible?(g.maximo!=null&&g.elegidos>=g.maximo):g.elegidos>=1;
 
 function pintarRegalos(){
   const box=$("giftList");
+  // si un regalo fue liberado en la hoja (Elegidos = 0), este celular lo olvida
+  if(!MODO_PRUEBA){ for(let i=mios.length-1;i>=0;i--){ const g=regalos.find(x=>x.nombre===mios[i].nombre); if(!g||!(g.codigos||[]).includes(mios[i].codigo)) mios.splice(i,1); } guardarMios(); }
   if(!regalos.length){box.innerHTML='<p class="gift-msg">Pronto publicaremos la lista 💗</p>';return;}
   const fila=g=>{
-    const mio=mios.includes(g.nombre), tomado=lleno(g);
+    const mio=mios.some(m=>m.nombre===g.nombre), tomado=lleno(g);
     const accion = mio ? '<span class="tag">Elegido por ti 💗</span>'
                  : tomado ? '<span class="tag">Ya elegido</span>'
                  : `<button data-id="${g.id}">Elegir</button>`;
@@ -911,16 +913,17 @@ $("gmOk").onclick=async()=>{
   const nombre=$("gmName").value.trim();
   if(nombre.length<2){$("gmErr").textContent="Escribe tu nombre para apartarlo";return;}
   $("gmOk").disabled=true; $("gmOk").textContent="Guardando…";
+  const miCodigo=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
   try{localStorage.setItem("regalosNombre",nombre)}catch(e){}
   try{
     if(MODO_PRUEBA){ elegido.elegidos++; }
     else{
-      const r=await fetch(CONFIG.regalosURL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:elegido.id,nombre})});
+      const r=await fetch(CONFIG.regalosURL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:elegido.id,nombre,codigo:miCodigo})});
       const d=await r.json();
       if(d.lista) regalos=d.lista;
       if(!d.ok){ $("gmErr").textContent=d.msg||"No se pudo apartar"; $("gmOk").disabled=false; $("gmOk").textContent="Apartar"; pintarRegalos(); return; }
     }
-    if(!mios.includes(elegido.nombre)){mios.push(elegido.nombre);guardarMios();}
+    if(!mios.some(m=>m.nombre===elegido.nombre)){mios.push({nombre:elegido.nombre,codigo:miCodigo});guardarMios();}
     cerrarModal(); pintarRegalos();
     const r=document.querySelector(`.gift.mine`); if(r){const b=r.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,50);}
   }catch(e){ $("gmErr").textContent="No hay conexión. Intenta de nuevo."; $("gmOk").disabled=false; $("gmOk").textContent="Apartar"; }
